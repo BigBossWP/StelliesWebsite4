@@ -103,10 +103,10 @@
           box-sizing: border-box;
       }
 @media (max-width: 600px) {
-    #bookPopup > div {
+    #bookPopup > div,
+    #reviewModal > div {
         transform: translateX(-30px);
     }
-
 }
     </style>
     </head>
@@ -224,8 +224,10 @@ function bookRepair(e){
 <!-- ============================== START OF ABOUT US CODE ============================== -->
 
 <h2 id="about" style="text-align:center; color:white; margin-top:40px;">About Us</h2>
+
 <p style="text-align:center; color:#ccc; max-width:600px; margin:0 auto;
 padding:0 20px 30px; line-height:1.6;">
+
 Stellies Auto Services & Repair was established in 2024. It is a one-man workshop run from home in Stellenbosch,
 founded and owned by Michail&nbsp;Ortell.<br><br>
 Michail did his apprenticeship at Mercedes and is Red Seal qualified —
@@ -361,15 +363,23 @@ Fair prices, honest advice, and work done properly, every time.
 </div>
 
 <div style="text-align:center; padding-bottom:30px;">
-  <button onclick="document.getElementById('reviewModal').style.display='block'" style="background:#25D366; color:white; padding:12px 25px; border-radius:25px; border:none; font-weight:bold; cursor:pointer;">
-    Leave a Review
+  <button onclick="document.getElementById('reviewModal').style.display='block'" style="background:#25D366;
+   color:white; padding:12px 25px; border-radius:25px; border:none; font-weight:bold; cursor:pointer;">
+   Leave a Review
   </button>
 </div>
 
 <!-- ===== Review Pop-up CODE START ===== -->
 
-<div id="reviewModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:999;">
-  <div style="background:white; max-width:400px; margin:80px auto; padding:25px; border-radius:10px; position:relative;">
+<div id="reviewModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+background:rgba(0,0,0,0.7); z-index:999;">
+
+  <div style="background:white; width:90vw; max-width:400px; margin:80px auto; padding:14px 16px 12px;
+    border-radius:12px; position:relative; max-height:98vh; box-sizing: border-box;">
+
+  <!-- max-width:400px; margin:80px auto; padding:25px; border-radius:10px;
+  position:relative;"> -->
+
     <span onclick="document.getElementById('reviewModal').style.display='none'" style="position:absolute; top:10px; right:15px; cursor:pointer; font-size:20px;">×</span>
     <h3 style="text-align:center; margin-top:0;">Leave a Review</h3>
 
