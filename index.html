@@ -1,0 +1,364 @@
+<!-- ============================================================================== -->
+<!-- ===            STELLIES AUTO SERVICES & REPAIR --- HTML WEBSITE            === -->
+<!-- ===                                                                        === -->
+<!-- ===                   ICONS OF SERVICES SECTION UPDATED                    === -->
+<!-- ===  GALLERY MODIFIED TO SHOW 2 PICS AT A TIME WITH SCROLL LEFT AND RIGHT  === -->
+<!-- ===                                                                        === -->
+<!-- ===                    PROJECT DATE: 17 DECEMBER 2026                      === -->
+<!-- ===                             AUTHOR: EJ ORTELL                          === -->
+<!-- ============================================================================== -->
+
+
+<!DOCTYPE html>
+    <html>
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellies Auto Services & Repair</title>
+    <style>
+      body { font-family: Arial; margin: 0; background: #000; }
+      header { background: #000; color: white; padding: 0; text-align: center; }
+      header h1 { margin: 0; font-size: 36px; letter-spacing: 1px; }
+      header p { color: white; margin: 18px 0 0 0; padding-bottom: 2px; font-weight: bold; font-size: 22px; }
+      .hero { background: #ff2d2d; color: white; padding: 20px 15px; text-align: center; }
+      .hero h2 { margin: 0 0 8px 0; font-size: 22px; }
+      .btn { display: inline-block; background: #111; color: white; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+      .btn-green { display: inline-block; background: #25D366; color: white; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+      .grid { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; padding: 25px; }
+      .card { background: white; width: 280px; border-radius: 12px; padding: 18px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+      .card h3 { margin-top: 0; }
+      .icon { width: 55px; height: 55px; vertical-align: middle; margin-right: 8px }
+
+      .stamp { background: #fff3cd; border: 2px dashed #111; padding: 20px; margin: 0 20px 20px; text-align: center; border-radius: 12px; }
+
+    @media (max-width: 600px) {
+      body { font-size: 18px; line-height: 1.7; }
+      h1 { font-size: 32px; }
+      h2 { font-size: 26px; }
+      p { font-size: 17px; }
+      .service-box p { font-size: 16px; }
+      img { max-width: 100%; height: auto; display: block; margin-bottom: 15px; }
+      .since-text { margin: 0px 0 18px 0 !important; font-size: 13px !important; }
+      .work-pic { display: inline-block !important; width: 48% !important; margin: 1% !important; box-sizing: border-box !important; }
+    }
+
+    </style>
+    </head>
+    <body>
+
+    <header id="home" style="background:#000; padding:15px; text-align:center;">
+      <img src="/static/logo2.png" style="width:100%; max-width:750px; max-height:50vh; object-fit:cover; display:block; margin:0 auto; border-radius:0;">
+
+      <p class="since-text" style="color:#FFD700; font-size:16px; font-weight:bold; litter-spacing:4px; margin:-20px 0 18px 0;">- SINCE 2024 -</p>
+
+      <p style="color:white; font-size:20px; font-weight:bold; letter-spacing:1px; margin:-10px 0 0 0; padding:0 0 5px 0; background:#000; position:relative;">Driving Excellence & Ensuring Reliability</p>
+    </header>
+
+    <div class="hero">
+      <h2>Honest, Affordable Mechanic in Stellenbosch</h2>
+      <p>Minor & Major Services • Diagnostics • Service Book Stamps</p>
+
+      <a class="btn-green" href="https://wa.me/27780940863" style="position:relative; display:inline-flex; align-items:center; justify-content:center; width:250px; box-sizing:border-box; padding-left:48px; padding-right:10px;"><img src="/static/whatsapp.png" style="width:28px; height:28px; position:absolute; left:15px; top:50%; transform:translateY(-50%) scale(1.8);"> WhatsApp: 078 094 0863</a><br>
+
+<!-- ============================== START OF MAKE A BOOKING BUTTON CODE ============================== -->
+
+      <a class="btn" href="#" onclick="openBook(); return false;">📅 Make a Booking →</a>
+
+<!-- ============================== END OF MAKE A BOOKING BUTTON CODE ============================== -->
+
+<!-- ============================== START OF GALLARY BUTTON CODE ============================== -->
+
+      <a href="#gallery" style="display:block; width:220px; margin:10px auto 0 auto; padding:12px; background:white; color:black; text-align:center; font-weight:bold; border-radius:8px; text-decoration:none;">📸 Gallery</a>
+
+<!-- ============================== END OF GALLERY BUTTON CODE ============================== -->
+
+    </div>
+
+
+
+<!-- ==================== START OF POPUP FORM FOR MAKE A BOOKING - FORM HIDDEN UNTIL BUTTON PRESS ==================== -->
+
+<div id="bookPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:999; justify-content:center; align-items:center; padding:15px; box-sizing:border-box;">
+  <div style="background:white; width:100%; max-width:400px; padding:14px 16px 12px; border-radius:12px; position:relative; max-height:98vh;">
+    <span onclick="closeBook()" style="position:absolute; top:10px; right:15px; font-size:22px; cursor:pointer;">✕</span>
+
+    <h2 id="booking" style="text-align:center; margin:0; font-size:22px">Make a Booking</h2>
+    <p style="text-align:center; font-size:10px;">Fill this in, press Book</p>
+
+    <form onsubmit="bookRepair(event)" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+      <input id="name" placeholder="Your Name" required style="padding:8px; border-radius:8px; border:1px solid #ccc;">
+      <input id="phone" placeholder="Your Phone Number" required style="padding:8px; border-radius:8px; border:1px solid #ccc;">
+      <input id="car" placeholder="Car - e.g. Ford Ranger 2.2" required style="padding:8px; border-radius:8px; border:1px solid #ccc;">
+
+      <label style="display:block; font-size:12px; color:#555; margin:6px 0 3px;">Job Type?</label>
+      <select id="type" style="width:100%; padding:8px; border-radius:8px; border:1px solid #ccc;">
+        <option>Service</option>
+        <option>Diagnostics</option>
+        <option>Repair</option>
+        <option>Other</option>
+      </select>
+
+      <textarea id="problem" placeholder="Additional info" required style="padding:12px; border-radius:8px; border:1px solid #ccc; height:80px;"></textarea>
+
+      <input id="date" type="date" style="padding:8px; border-radius:8px; border:1px solid #ccc;">
+
+      <button type="submit" style="background:#25D366; color:white; font-weight:bold; cursor:pointer; padding:12px; border:none; border-radius:10px; font-size:16px;">Book on WhatsApp →</button>
+    </form>
+  </div>
+</div>
+
+<script>
+function openBook(){ document.getElementById('bookPopup').style.display = 'flex'; }
+function closeBook(){ document.getElementById('bookPopup').style.display = 'none'; }
+function bookRepair(e){
+  e.preventDefault();
+  var name = document.getElementById('name').value;
+  var phone = document.getElementById('phone').value;
+  var car = document.getElementById('car').value;
+  var type = document.getElementById('type').value;
+  var problem = document.getElementById('problem').value;
+  var date = document.getElementById('date').value;
+
+  var msg = "Hi Stellies, I want to make a booking.%0A%0A" +
+            "Name: " + name + "%0A" +
+            "Phone: " + phone + "%0A" +
+            "Car: " + car + "%0A" +
+            "Type: " + type + "%0A" +
+            "Additional Info: " + problem + "%0A" +
+            "Preferred Date: " + date;
+
+  window.open("https://wa.me/27780940863?text=" + msg, "_blank");
+
+  // close the popup and go back to main page
+  closeBook();
+  document.getElementById('name').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('car').value = '';
+  document.getElementById('problem').value = '';
+  document.getElementById('date').value = '';
+}
+</script>
+
+<!-- ==================== END OF POPUP FORM FOR MAKE A BOOKING - FORM HIDDEN UNTIL BUTTON PRESS ==================== -->
+
+<!-- ============================== START OF ABOUT US CODE ============================== -->
+
+<h2 id="about" style="text-align:center; color:white; margin-top:40px;">About Us</h2>
+<p style="text-align:center; color:#ccc; max-width:600px; margin:0 auto; padding:0 20px 30px; line-height:1.6;">
+Stellies Auto Services & Repair was established in 2024. It is a one-man workshop run from home in Stellenbosch, founded and owned by Michail Ortell.<br><br>
+Michail did his apprenticeship at Mercedes and is Red Seal qualified — so you deal directly with the qualified mechanic doing the work, not a receptionist. Fair prices, honest advice, and work done properly, every time.
+</p>
+
+<!-- ============================== END OF ABOUT US CODE ============================== -->
+
+<!-- ============================== START OF SERVICE BOOK STAMPS CODE ============================== -->
+
+    <div class="stamp">
+      <h2>✅ SERVICE BOOK STAMPS</h2>
+      <p><b>Keep Your Warranty Valid & Your Vehicle In Top Condition</b></p>
+      <p>We stamp your service book just like the dealership — without dealership prices.</p>
+    </div>
+
+<!-- ============================== END OF SERVICE BOOK STAMPS CODE ============================== -->
+
+<!-- ============================== START OF OUR SERVICES CODE ============================== -->
+
+    <h2 id="services" style="text-align:center; color:white; margin:30px 0 0 0;">Our Services</h2>
+    <div class="grid">
+      <div class="card"><h3><img src="static/service.png" class="icon"> Minor & Major Service</h3><p>Oil, filters, full check-up</p></div>
+      <div class="card"><h3><img src="static/diagnostic.png" class="icon"> Diagnostics</h3><p>Fault codes, check engine light, full scan</p></div>
+      <div class="card"><h3>️<img src="static/engine.png" class="icon"> Engine Overhaul</h3><p>Engine repairs & rebuilds</p></div>
+      <div class="card"><h3><img src="static/brakes.png" class="icon"> Brakes</h3><p>Pads, discs, brake fluid</p></div>
+      <div class="card"><h3><img src="static/clutch.png" class="icon"> Clutch</h3><p>Clutch kits & gearbox work</p></div>
+      <div class="card"><h3><img src="static/suspension.png" class="icon"> Suspension</h3><p>Shocks, ball joints, steering</p></div>
+      <div class="card"><h3><img src="static/cv_joint.png" class="icon"> CV Joints</h3><p>CV joints & drive shafts</p></div>
+      <div class="card"><h3><img src="static/cambelt.png" class="icon"> Cambelts, Fanbelts etc.</h3><p>Belts, tensioners, water pump</p></div>
+      <div class="card"><h3><img src="static/battery.png" class="icon"> Vehicle Jump Starts</h3><p>Battery test & jumpstart</p></div>
+    </div>
+
+<!-- ============================== END OF OUR SERVICES CODE ============================== -->
+
+<!-- ============================== START OF OUR WORK CODE (GALLERY) ============================== -->
+
+<h2 id="gallery" style="text-align:center; color:white; margin-top:30px;">📸 Gallery</h2>
+<p style="text-align:center; color:white;">Use arrows to navigate left or right thru gallery</p>
+
+<div style="position:relative; max-width:895px; margin:0 auto; box-sizing: border-box;">
+
+    <!---LEFT ARROW -->
+    <button id="prevBtn" type="button" onclick="scrollGallery(-1)" style="position:absolute; left:-45px; top:50%; transform:translateY(-50%); z-index:10; width:40px; height:40px; border-radius:50%; border:none; background:white; color:black; font-size:24px; font-weight: bold; cursor:pointer;">&lt;</button>
+
+    <!-- TRACK - THIS IS THE ONLY SCROLL PART -->
+
+    <div id="galleryTrack" style="display:flex; flex-wrap:nowrap; overflow-x:auto; scroll-snap-type:x mandatory; gap:15px; max-width: 815px; margin:0 auto; scrollbar-width:none; -ms-overflow-style:none;">
+
+    <img class="work-pic" src="static/pic1.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
+    <img class="work-pic" src="static/pic2.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
+    <img class="work-pic" src="static/pic3.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
+    <img class="work-pic" src="static/pic4.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
+    <img class="work-pic" src="static/pic5.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
+    <img class="work-pic" src="static/pic6.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
+    <img class="work-pic" src="static/pic7.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
+    <img class="work-pic" src="static/pic8.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
+
+    </div>
+
+    <!---RIGHT ARROW -->
+    <button id="nextBtn" type="button" onclick="scrollGallery(1)" style="position:absolute; right:-45px; top:50%; transform:translateY(-50%); z-index:10; width:40px; height:40px; border-radius:50%; border:none; background:white; color:black; font-size:24px; font-weight: bold; cursor:pointer;">&gt;</button>
+
+</div>
+<!-- ============================== END OF OUR WORK CODE (GALLERY) ============================== -->
+<p id="galleryCounter" style="text-align:center; color: white; margin-top:10px; font-size:16px">Showing 1-2 of 8</p>
+<!-- ============================== START OF WHY CHOOSE US CODE ============================== -->
+
+    <h2 id="why us" style="text-align:center; color:white; margin-top:40px;">Why Choose Us</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px 30px; max-width:600px; margin:0 auto; color:#ccc; padding:0 20px 30px; line-height:1.8; text-align:left;">
+      <div>✅ Trusted local mechanic</div>
+      <div>✅ Fair prices — no hidden costs</div>
+      <div>✅ Fast turnaround</div>
+      <div>✅ Quality parts & workmanship</div>
+    </div>
+
+<!-- ============================== END OF WHY CHOOSE US CODE ============================== -->
+
+<!-- ============================== START OF REVIEW CODE ============================== -->
+
+    <h2 id="reviews" style="text-align:center; color:white; margin:30px 0 0 0;">What Our Customers Say</h2>
+
+<div style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center; padding:20px;">
+
+    <!-- ===== START OF REVIEW - COPY ONE REVIEW FROM HERE TO ADD A NEW ONE ===== -->
+
+    <div style="background:#222; color:white; padding:20px; border-radius:10px; width:280px; text-align:center;">
+      <p>⭐⭐⭐⭐⭐</p>
+      <p>"Fast, honest and affordable. Came to my house and fixed my car same day."</p>
+      <p><b>- Thabo M.</b></p>
+    </div>
+
+    <!-- ===== END OF REVIEW - COPY ONE REVIEW TILL HERE TO ADD A NEW ONE ===== -->
+
+    <!-- ===== START OF REVIEW - COPY ONE REVIEW FROM HERE TO ADD A NEW ONE ===== -->
+
+    <div style="background:#222; color:white; padding:20px; border-radius:10px; width:280px; text-align:center;">
+      <p>⭐⭐⭐⭐⭐</p>
+      <p>"No dealership prices. Explained everything clearly before doing the work."</p>
+      <p><b>- Naledi K.</b></p>
+    </div>
+
+    <!-- ===== END OF REVIEW - COPY ONE REVIEW TILL HERE TO ADD A NEW ONE ===== -->
+
+    <!-- ===== START OF REVIEW - COPY ONE REVIEW FROM HERE TO ADD A NEW ONE ===== -->
+
+    <div style="background:#222; color:white; padding:20px; border-radius:10px; width:280px; text-align:center;">
+      <p>⭐⭐⭐⭐⭐</p>
+      <p>"My car broke down and he helped me quickly. Highly recommend."</p>
+      <p><b>- Sipho D.</b></p>
+    </div>
+
+    <!-- ===== END OF REVIEW - COPY ONE REVIEW TILL HERE TO ADD A NEW ONE ===== -->
+
+</div>
+
+<div style="text-align:center; padding-bottom:30px;">
+  <button onclick="document.getElementById('reviewModal').style.display='block'" style="background:#25D366; color:white; padding:12px 25px; border-radius:25px; border:none; font-weight:bold; cursor:pointer;">
+    Leave a Review
+  </button>
+</div>
+
+<!-- ===== Review Pop-up CODE START ===== -->
+
+<div id="reviewModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:999;">
+  <div style="background:white; max-width:400px; margin:80px auto; padding:25px; border-radius:10px; position:relative;">
+    <span onclick="document.getElementById('reviewModal').style.display='none'" style="position:absolute; top:10px; right:15px; cursor:pointer; font-size:20px;">×</span>
+    <h3 style="text-align:center; margin-top:0;">Leave a Review</h3>
+
+    <label>Your Name</label><br>
+    <input id="reviewName" type="text" placeholder="e.g. Thabo" style="width:100%; padding:10px; margin:5px 0 15px 0; border-radius:5px; border:1px solid #ccc;"><br>
+
+    <label>Star Rating</label><br>
+    <select id="reviewStars" style="width:100%; padding:10px; margin:5px 0 15px 0; border-radius:5px; border:1px solid #ccc;">
+      <option value="⭐⭐⭐⭐⭐ (5 stars)">⭐⭐⭐⭐⭐ - Excellent</option>
+      <option value="⭐⭐⭐⭐ (4 stars)">⭐⭐⭐⭐ - Very Good</option>
+      <option value="⭐⭐⭐ (3 stars)">⭐⭐⭐ - Good</option>
+      <option value="⭐⭐ (2 stars)">⭐⭐ - Okay</option>
+      <option value="⭐ (1 star)">⭐ - Poor</option>
+    </select><br>
+
+    <label>Your Review</label><br>
+    <textarea id="reviewText" rows="4" placeholder="Tell us about your experience..." style="width:100%; padding:10px; margin:5px 0 15px 0; border-radius:5px; border:1px solid #ccc;"></textarea><br>
+
+    <button onclick="submitReview()" style="background:#25D366; color:white; padding:12px; width:100%; border:none; border-radius:5px; font-weight:bold; cursor:pointer;">Submit Review on WhatsApp</button>
+  </div>
+</div>
+
+<script>
+function submitReview() {
+  var name = document.getElementById('reviewName').value;
+  var stars = document.getElementById('reviewStars').value;
+  var text = document.getElementById('reviewText').value;
+  var message = "Hi Stellies, I want to leave a review:%0A%0AName: " + encodeURIComponent(name) + "%0ARating: " + encodeURIComponent(stars) + "%0AReview: " + encodeURIComponent(text);
+  window.open("https://wa.me/27780940863?text=" + message, "_blank");
+  document.getElementById('reviewModal').style.display='none';
+}
+</script>
+
+<!-- ===== Review Pop-up CODE END ===== -->
+
+<!-- ============================== END OF REVIEW CODE ============================== -->
+
+
+<!-- ============================== FOOTER CODE START ============================== -->
+
+    <footer style="text-align:center; color:white; padding:30px 15px; background:#111;">
+      <h3 style="margin:0;">STELLIES AUTO SERVICES & REPAIR</h3>
+      <p style="margin:10px 0;">
+        81 Maroela Str, Arbeidslus<br>
+        Stellenbosch, Western Cape
+      </p>
+
+      <p style="margin:10px 0;">
+        Phone: <a href="tel:+27780940863" style="color:white; text-decoration:none;">078 094 0863</a> | Email: <a href="mailto:ortellmichail@gmail.com" style="color:white; text-decoration:none;">ortellmichail@gmail.com</a>
+      </p>
+
+      <p style="margin:10px 0; font-weight:bold; color:#ffcc00;">
+        Open 24/7 - Emergency repairs anytime
+      </p>
+      <p style="margin:10px 0;">
+        <a href="#home" style="color:white;">Home</a> |
+        <a href="#services" style="color:white;">Services</a> |
+        <a href="#why us" style="color:white;">Why Choose Us</a> |
+        <a href="#" onclick="openBook(); return false;" style="color:white;">Booking</a> |
+        <a href="#reviews" style="color:white;">Reviews</a>
+      </p>
+      <p style="margin:15px 0 0; font-size:13px; opacity:0.7;">
+        © 2026 Stellies Auto. All rights reserved.
+      </p>
+    </footer>
+
+<!-- ============================== FOOTER CODE ENDS ============================== -->
+<script>
+var track = document.getElementById('galleryTrack');
+var counter = document.getElementById('galleryCounter');
+var prevBtn = document.getElementById('prevBtn');
+var nextBtn = document.getElementById('nextBtn');
+
+function scrollGallery(dir) {
+    track.scrollBy({ left: dir * 815, behavior: 'smooth' });
+}
+
+function updateGallery() {
+    var scroll = track.scrollLeft;
+    var maxScroll = track.scrollWidth - track.clientWidth;
+    var page = Math.round(scroll / 815) + 1;
+    var start = (page - 1) * 2 + 1;
+    var end = Math.min(start + 1, 8);
+    counter.innerHTML = 'Showing ' + start + ' - ' + end + ' of 8 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Page ' + page + ' of 4';
+    prevBtn.style.opacity = scroll <= 5 ? '0.3' : '1';
+    nextBtn.style.opacity = scroll >= maxScroll - 5 ? '0.3' : '1';
+    }
+track.addEventListener('scroll', updateGallery);
+updateGallery();
+</script>
+
+    </body>
+    </html>
