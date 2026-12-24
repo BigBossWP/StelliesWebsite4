@@ -57,13 +57,19 @@
           font-size: 17px;
       }
 
-      .btn-green img, .btn-green .icon {
-          width: 24px;
-          height: 24px;
-          margin: 0;
-          flex-shrink: 0;
+      .btn-green {
+          position: relative;
+          padding-left: 48px;
+          padding-right: 10px;
       }
 
+      .btn-green img, .btn-green .icon {
+          width: 28px;
+          height: 28px;
+          position: absolute;
+          left: 15px;
+          top: 50%;
+          transform: translateY(-50%) scale(1.8);
       }
 
     </style>
@@ -82,21 +88,7 @@
       <h2>Honest, Affordable Mechanic in Stellenbosch</h2>
       <p>Minor & Major Services • Diagnostics • Service Book Stamps</p>
 
-      <a class="btn-green" href="https://wa.me/27780940863"
-         style="position:relative;
-         display:inline-flex;
-         align-items:center;
-         justify-content:center;
-         width:250px;
-         box-sizing:border-box;
-         padding-left:48px;
-         padding-right:10px;"><img src="static/whatsapp.png" style="width:28px;
-         height:28px;
-         position:absolute;
-         left:15px;
-         top:50%;
-         transform:translateY(-50%) scale(1.8);
-         "> WhatsApp 078 094 0863</a>
+      <a class="btn-green" href="https://wa.me/27780940863"><img src="static/whatsapp.png" alt=""> WhatsApp 078 094 0863</a>
 
 <!-- ============================== START OF MAKE A BOOKING BUTTON CODE ============================== -->
 
