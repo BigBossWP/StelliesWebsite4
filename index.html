@@ -12,136 +12,154 @@
 <!DOCTYPE html>
     <html>
     <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stellies Auto Services & Repair</title>
-    <style>
-      body { font-family: Arial; margin: 0; background: #000; }
-      header { background: #000; color: white; padding: 0; text-align: center; }
-      header h1 { margin: 0; font-size: 36px; letter-spacing: 1px; }
-      header p { color: white; margin: 18px 0 0 0; padding-bottom: 2px; font-weight: bold; font-size: 22px; }
-      .hero { background: #ff2d2d; color: white; padding: 20px 15px; text-align: center; }
-      .hero h2 { margin: 0 0 8px 0; font-size: 22px; }
-      .btn { display: inline-block; background: #111; color: white; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 10px; }
-      .btn-green { display: inline-block; background: #25D366; color: white; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 10px; }
-      .grid { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; padding: 25px; }
-      .card { background: white; width: 280px; border-radius: 12px; padding: 18px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
-      .card h3 { margin-top: 0; }
-      .icon { width: 55px; height: 55px; vertical-align: middle; margin-right: 8px }
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Stellies Auto Services & Repair</title>
 
-      .stamp { background: #fff3cd; border: 2px dashed #111; padding: 20px; margin: 0 20px 20px; text-align: center; border-radius: 12px; }
+        <style>
+            body { font-family: Arial; margin: 0; background: #000; }
+            header { background: #000; color: white; padding: 0; text-align: center; }
+            header h1 { margin: 0; font-size: 36px; letter-spacing: 1px; }
+            header p { color: white; margin: 18px 0 0 0; padding-bottom: 2px; font-weight: bold; font-size: 22px; }
+            .hero { background: #ff2d2d; color: white; padding: 20px 15px; text-align: center; }
+            .hero h2 { margin: 0 0 8px 0; font-size: 22px; }
+            .btn { display: inline-block; background: #111; color: white; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+            .btn-green { display: inline-block; background: #25D366; color: white; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+            .grid { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; padding: 25px; }
+            .card { background: white; width: 280px; border-radius: 12px; padding: 18px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+            .card h3 { margin-top: 0; }
+            .icon { width: 55px; height: 55px; vertical-align: middle; margin-right: 8px }
 
-    @media (max-width: 600px) {
-      body { font-size: 18px; line-height: 1.7; }
-      h1 { font-size: 32px; }
-      h2 { font-size: 26px; }
-      p { font-size: 17px; }
-      .service-box p { font-size: 16px; }
-      img { max-width: 100%; height: auto; display: block; margin-bottom: 15px; }
-      .since-text { margin: 0px 0 18px 0 !important; font-size: 13px !important; }
-      .work-pic { display: inline-block !important; width: 48% !important; margin: 1% !important; box-sizing: border-box !important; }
-    }
+            .stamp { background: #fff3cd; border: 2px dashed #111; padding: 20px; margin: 0 20px 20px; text-align: center; border-radius: 12px; }
 
-      .btn, .btn-green {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 10px;
-          width: min(280px, 75vw) !important;
-          height: 56px;
-          line-height: 1;
-          margin: 12px auto;
-          padding: 12px 16px;
-          box-sizing: border-box;
-          white-space: nowrap;
-          font-size: 17px;
-      }
+            @media (max-width: 600px) {
+                body { font-size: 18px; line-height: 1.7; }
+                h1 { font-size: 32px; }
+                h2 { font-size: 26px; }
+                p { font-size: 17px; }
+                .service-box p { font-size: 16px; }
+                img { max-width: 100%; height: auto; display: block; margin-bottom: 15px; }
+                .since-text { margin: 0px 0 18px 0 !important; font-size: 13px !important; }
+                .work-pic { display: inline-block !important; width: 48% !important; margin: 1% !important; box-sizing: border-box !important; }
+            }
 
-      .btn-green {
-          position: relative;
-          padding-left: 48px;
-          padding-right: 10px;
-      }
+            .btn, .btn-green {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                width: min(280px, 75vw) !important;
+                height: 56px;
+                line-height: 1;
+                margin: 12px auto;
+                padding: 12px 16px;
+                box-sizing: border-box;
+                white-space: nowrap;
+                font-size: 17px;
+            }
 
-      .btn-green img, .btn-green .icon {
-          width: 28px;
-          height: 28px;
-          position: absolute;
-          left: 15px;
-          top: 50%;
-          transform: translateY(-50%) scale(1.8);
-      }
+            .btn-green {
+                position: relative;
+                padding-left: 48px;
+                padding-right: 10px;
+            }
 
-      .card h3 {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          text-align: left;
-          line-height: 1.1;
-          margin: 0;
-      }
+            .btn-green img, .btn-green .icon {
+                width: 28px;
+                height: 28px;
+                position: absolute;
+                left: 15px;
+                top: 50%;
+                transform: translateY(-50%) scale(1.8);
+            }
 
-      .card .icon {
-          flex-shrink: 0;
-          display: block;
-          margin: 0;
-      }
+            .card h3 {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                text-align: left;
+                line-height: 1.1;
+                margin: 0;
+            }
 
-      .card p {
-          text-align: left;
-      }
+            .card .icon {
+                flex-shrink: 0;
+                display: block;
+                margin: 0;
+            }
 
-      .card img[src="static/engine.png"] {
-          transform: translateX(-14px);
-          margin-right: -15px;
-      }
+            .card p {
+                text-align: left;
+            }
 
-      #bookPopup input,
-      #bookPopup select,
-      #bookPopup textarea,
-      #reviewModal input,
-      #reviewModal select,
-      #reviewModal textarea {
-          width: 100%;
-          box-sizing: border-box;
-      }
-@media (max-width: 600px) {
-    #bookPopup > div,
-    #reviewModal > div {
-        transform: translateX(-30px);
-    }
-}
-    </style>
+            .card img[src="static/engine.png"] {
+                transform: translateX(-14px);
+                margin-right: -15px;
+            }
+
+            #bookPopup input,
+            #bookPopup select,
+            #bookPopup textarea,
+            #reviewModal input,
+            #reviewModal select,
+            #reviewModal textarea {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            @media (max-width: 600px) {
+                #bookPopup > div,
+                #reviewModal > div {
+                transform: translateX(-30px);
+                }
+            }
+
+            /* PHONE - 1 PIC */
+            @media (max-width: 700px){
+                #gallery img{
+                    flex:0 0 100% !important;
+                    width: 100% !important;
+                    max-width: 100% !important;
+                }
+            }
+
+        </style>
     </head>
-    <body>
+
+<body>
 
     <header id="home" style="background:#000; padding:15px; text-align:center;">
-      <img src="static/logo2.png" style="width:100%; max-width:750px; max-height:50vh; object-fit:cover; display:block; margin:0 auto; border-radius:0;">
+        <img src="static/logo2.png" style="width:100%; max-width:750px; max-height:50vh;
+        object-fit:cover; display:block; margin:0 auto; border-radius:0;">
 
-      <p class="since-text" style="color:#FFD700; font-size:16px; font-weight:bold; litter-spacing:4px; margin:-20px 0 18px 0;">- SINCE 2024 -</p>
+        <p class="since-text" style="color:#FFD700; font-size:16px; font-weight:bold;
+        litter-spacing:4px; margin:-20px 0 18px 0;">- SINCE 2024 -</p>
 
-      <p style="color:white; font-size:20px; font-weight:bold; letter-spacing:1px; margin:-10px 0 0 0; padding:0 0 5px 0; background:#000; position:relative;">Driving Excellence & Ensuring Reliability</p>
+        <p style="color:white; font-size:20px; font-weight:bold; letter-spacing:1px;
+        margin:-10px 0 0 0; padding:0 0 5px 0; background:#000; position:relative;"
+        >Driving Excellence & Ensuring Reliability</p>
     </header>
 
     <div class="hero">
-      <h2>Honest, Affordable Mechanic in Stellenbosch</h2>
-      <p>Minor & Major Services • Diagnostics • Service Book Stamps</p><b>
+        <h2>Honest, Affordable Mechanic in Stellenbosch</h2>
+        <p>Minor & Major Services • Diagnostics • Service Book Stamps</p>
 
-      <a class="btn-green" href="https://wa.me/27780940863"><img src="static/whatsapp.png" alt=""> WhatsApp 078 094 0863</a>
+        <a class="btn-green" href="https://wa.me/27780940863"><img src="static/whatsapp.png" alt=""> WhatsApp 078 094 0863</a>
 
 <!-- ============================== START OF MAKE A BOOKING BUTTON CODE ============================== -->
 
-      <a class="btn" href="#" onclick="openBook(); return false;">📅 Make a Booking →</a>
+        <a class="btn" href="#" onclick="openBook(); return false;">📅 Make a Booking →</a>
 
 <!-- ============================== END OF MAKE A BOOKING BUTTON CODE ============================== -->
 
-<!-- ============================== START OF GALLARY BUTTON CODE ============================== -->
+<!-- ============================== START OF GALLERY BUTTON CODE ============================== -->
 
-      <a class="btn" href="#gallery" style="background:white; color:black;">📸 Gallery</a>
-
-<!-- ============================== END OF GALLERY BUTTON CODE ============================== -->
+        <a class="btn" href="#gallery" style="background:white; color:black;">📸 Gallery</a>
 
     </div>
+<!-- ============================== END OF GALLERY BUTTON CODE ============================== -->
+
+
 
 
 
@@ -286,35 +304,81 @@ Fair prices, honest advice, and work done properly, every time.
 
 <!-- ============================== START OF OUR WORK CODE (GALLERY) ============================== -->
 
-<h2 id="gallery" style="text-align:center; color:white; margin-top:30px;">📸 Gallery</h2>
-<p style="text-align:center; color:white;">Use arrows to navigate left or right thru gallery</p>
+    <div id="gallery" style="display:flex;
+                      overflow-x:auto;
+                      scroll-snap-type:x mandatory;
+                      gap:60px;
+                      padding:10px;"></div>
 
-<div style="position:relative; max-width:895px; margin:0 auto; box-sizing: border-box;">
-
-    <!---LEFT ARROW -->
-    <button id="prevBtn" type="button" onclick="scrollGallery(-1)" style="position:absolute; left:-45px; top:50%; transform:translateY(-50%); z-index:10; width:40px; height:40px; border-radius:50%; border:none; background:white; color:black; font-size:24px; font-weight: bold; cursor:pointer;">&lt;</button>
-
-    <!-- TRACK - THIS IS THE ONLY SCROLL PART -->
-
-    <div id="galleryTrack" style="display:flex; flex-wrap:nowrap; overflow-x:auto; scroll-snap-type:x mandatory; gap:15px; max-width: 815px; margin:0 auto; scrollbar-width:none; -ms-overflow-style:none;">
-
-    <img class="work-pic" src="static/pic1.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
-    <img class="work-pic" src="static/pic2.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
-    <img class="work-pic" src="static/pic3.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
-    <img class="work-pic" src="static/pic4.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
-    <img class="work-pic" src="static/pic5.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
-    <img class="work-pic" src="static/pic6.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
-    <img class="work-pic" src="static/pic7.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
-    <img class="work-pic" src="static/pic8.jpg" style="flex: 0 0 400px; min-width:400px; width:400px; height:500px; object-fit:cover; border-radius:10px; scroll-snap-align:start;">
-
+    <div style="text-align:center; margin-top:10px;">
+        <button onclick="prevPic()" style="padding:8px 15px;">⬅ Prev</button>
+        <span id="counter" style="margin:0 10px; font-weight:bold;">Loading...</span>
+        <button onclick="nextPic()" style="padding:8px 15px;">Next ➡</button>
     </div>
 
-    <!---RIGHT ARROW -->
-    <button id="nextBtn" type="button" onclick="scrollGallery(1)" style="position:absolute; right:-45px; top:50%; transform:translateY(-50%); z-index:10; width:40px; height:40px; border-radius:50%; border:none; background:white; color:black; font-size:24px; font-weight: bold; cursor:pointer;">&gt;</button>
+<script>
+var pics = [
+    "pic1.jpg",
+    "pic2.jpg",
+    "pic3.jpg",
+    "pic4.jpg",
+    "pic5.jpg",
+    "pic6.jpg",
+    "pic7.jpg",
+    "pic8.jpg"
+];
 
-</div>
+var current = 0;
+var gallery = document.getElementById("gallery");
+var counter = document.getElementById("counter");
+
+pics.forEach(function(src) {
+    var img = document.createElement("img");
+    img.src = src;
+
+    img.style.cssText = "flex:0 0 30%; " +
+                        "min-width:0; " +
+                        "width:30%; " +
+                        "height:auto; " +
+                        "object-fit:contain; " +
+                        "border-radius:18px; " +
+                        "scroll-snap-align:start;" +
+                        "display:block;";
+
+    gallery.appendChild(img);
+});
+
+function showPic(index) {
+    current = index;
+    gallery.children[current].scrollIntoView({behavior: "smooth", inline: "start"});
+
+    var perPage = picsPerPage();
+    var page = Math.floor(current / page) + 1;
+    var totalPages = Math.ceil(pics.length / perPage);
+    var start = Math.floor(current / perPage) * perPage + 1;
+    var end = Math.min(start + perPage-1, pics.length);
+
+    counter.textContent = "Showing " + start + "-" + end + " of "  + pics.length + " • Page " + page + " of " + totalPages;
+}
+
+function nextPic() {
+    if (current < pics.length - 1) {
+        showPic(current + 3);
+    }
+}
+
+function prevPic() {
+    if (current > 0) {
+        showPic(current - 3);
+    }
+}
+
+showPic(0);
+</script>
+
 <!-- ============================== END OF OUR WORK CODE (GALLERY) ============================== -->
-<p id="galleryCounter" style="text-align:center; color: white; margin-top:10px; font-size:16px">Showing 1-2 of 8</p>
+
+
 <!-- ============================== START OF WHY CHOOSE US CODE ============================== -->
 
     <h2 id="why us" style="text-align:center; color:white; margin-top:40px;">Why Choose Us</h2>
@@ -450,29 +514,7 @@ function submitReview() {
     </footer>
 
 <!-- ============================== FOOTER CODE ENDS ============================== -->
-<script>
-var track = document.getElementById('galleryTrack');
-var counter = document.getElementById('galleryCounter');
-var prevBtn = document.getElementById('prevBtn');
-var nextBtn = document.getElementById('nextBtn');
 
-function scrollGallery(dir) {
-    track.scrollBy({ left: dir * 815, behavior: 'smooth' });
-}
 
-function updateGallery() {
-    var scroll = track.scrollLeft;
-    var maxScroll = track.scrollWidth - track.clientWidth;
-    var page = Math.round(scroll / 815) + 1;
-    var start = (page - 1) * 2 + 1;
-    var end = Math.min(start + 1, 8);
-    counter.innerHTML = 'Showing ' + start + ' - ' + end + ' of 8 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Page ' + page + ' of 4';
-    prevBtn.style.opacity = scroll <= 5 ? '0.3' : '1';
-    nextBtn.style.opacity = scroll >= maxScroll - 5 ? '0.3' : '1';
-    }
-track.addEventListener('scroll', updateGallery);
-updateGallery();
-</script>
-
-    </body>
-    </html>
+</body>
+</html>
