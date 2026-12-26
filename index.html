@@ -383,14 +383,16 @@ Fair prices, honest advice, and work done properly, every time.
         }
 
         function nextPic() {
-            if (current < pics.length - 1) {
-                showPic(current + 3);
+            var step = picsPerPage();
+            if (current + step < pics.length) {
+                showPic(current + step);
                 }
             }
 
         function prevPic() {
+            var step = picsPerPage():
             if (current > 0) {
-                showPic(current - 3);
+                showPic(Math.max(0, current - step));
                 }
             }
 
