@@ -109,7 +109,7 @@
             @media (max-width: 600px) {
                 #bookPopup > div,
                 #reviewModal > div {
-                    transform: translateX(-30px);
+                    transform: translateX(-5px);
                 }
             }
 
@@ -385,14 +385,14 @@ Fair prices, honest advice, and work done properly, every time.
         function nextPic() {
             <!--var step = picsPerPage();-->
             if (current < pics.length-1) {
-                showPic(current + 3);
+                showPic(current + picsPerPage());
                 }
             }
 
         function prevPic() {
             <!--var step = picsPerPage();-->
             if (current > 0) {
-                showPic(current - 3);
+                showPic(current - picsPerPage());
                 }
             }
 
