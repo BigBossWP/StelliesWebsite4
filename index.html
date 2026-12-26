@@ -40,7 +40,6 @@
                 .service-box p { font-size: 16px; }
                 img { max-width: 100%; height: auto; display: block; margin-bottom: 15px; }
                 .since-text { margin: 0px 0 18px 0 !important; font-size: 13px !important; }
-                .work-pic { display: inline-block !important; width: 48% !important; margin: 1% !important; box-sizing: border-box !important; }
             }
 
             .btn, .btn-green {
@@ -110,7 +109,7 @@
             @media (max-width: 600px) {
                 #bookPopup > div,
                 #reviewModal > div {
-                transform: translateX(-30px);
+                    transform: translateX(-30px);
                 }
             }
 
@@ -123,8 +122,19 @@
                 }
             }
 
+            /* WHY CHOOSE US - PHONE */
+            @media (max-width: 700px){
+                #whyGrid{
+                    grid-template-columns: 1fr !important;
+                    max-width: 320px !important;
+                    gap:10px !important;
+                }
+            }
+
+
         </style>
     </head>
+
 
 <body>
 
@@ -154,7 +164,7 @@
 
 <!-- ============================== START OF GALLERY BUTTON CODE ============================== -->
 
-        <a class="btn" href="#gallery" style="background:white; color:black;">📸 Gallery</a>
+        <a class="btn" href="#gallerySection" style="background:white; color:black;">📸 Gallery</a>
 
     </div>
 <!-- ============================== END OF GALLERY BUTTON CODE ============================== -->
@@ -209,35 +219,35 @@ align-items:center; padding:15px; box-sizing:border-box;">
 </div>
 
 <script>
-function openBook(){ document.getElementById('bookPopup').style.display = 'flex'; }
-function closeBook(){ document.getElementById('bookPopup').style.display = 'none'; }
-function bookRepair(e){
-  e.preventDefault();
-  var name = document.getElementById('name').value;
-  var phone = document.getElementById('phone').value;
-  var car = document.getElementById('car').value;
-  var type = document.getElementById('type').value;
-  var problem = document.getElementById('problem').value;
-  var date = document.getElementById('date').value;
+    function openBook(){ document.getElementById('bookPopup').style.display = 'flex'; }
+    function closeBook(){ document.getElementById('bookPopup').style.display = 'none'; }
+    function bookRepair(e){
+        e.preventDefault();
+        var name = document.getElementById('name').value;
+        var phone = document.getElementById('phone').value;
+        var car = document.getElementById('car').value;
+        var type = document.getElementById('type').value;
+        var problem = document.getElementById('problem').value;
+        var date = document.getElementById('date').value;
 
-  var msg = "Hi Stellies, I want to make a booking.%0A%0A" +
-            "Name: " + name + "%0A" +
-            "Phone: " + phone + "%0A" +
-            "Car: " + car + "%0A" +
-            "Type: " + type + "%0A" +
-            "Additional Info: " + problem + "%0A" +
-            "Preferred Date: " + date;
+        var msg = "Hi Stellies, I want to make a booking.%0A%0A" +
+                "Name: " + name + "%0A" +
+                "Phone: " + phone + "%0A" +
+                "Car: " + car + "%0A" +
+                "Type: " + type + "%0A" +
+                "Additional Info: " + problem + "%0A" +
+                "Preferred Date: " + date;
 
-  window.open("https://wa.me/27780940863?text=" + msg, "_blank");
+        window.open("https://wa.me/27780940863?text=" + msg, "_blank");
 
-  // close the popup and go back to main page
-  closeBook();
-  document.getElementById('name').value = '';
-  document.getElementById('phone').value = '';
-  document.getElementById('car').value = '';
-  document.getElementById('problem').value = '';
-  document.getElementById('date').value = '';
-}
+        // close the popup and go back to main page
+        closeBook();
+        document.getElementById('name').value = '';
+        document.getElementById('phone').value = '';
+        document.getElementById('car').value = '';
+        document.getElementById('problem').value = '';
+        document.getElementById('date').value = '';
+    }
 </script>
 
 <!-- ==================== END OF POPUP FORM FOR MAKE A BOOKING - FORM HIDDEN UNTIL BUTTON PRESS ==================== -->
@@ -269,8 +279,9 @@ Fair prices, honest advice, and work done properly, every time.
 <!-- ============================== END OF SERVICE BOOK STAMPS CODE ============================== -->
 
 <!-- ============================== START OF OUR SERVICES CODE ============================== -->
-
+<br>
     <h2 id="services" style="text-align:center; color:white; margin:30px 0 0 0;">Our Services</h2>
+
     <div class="grid">
       <div class="card"><h3><img src="static/service.png" class="icon">
           Minor & Major Service</h3><p>Oil, filters, full check-up</p></div>
@@ -302,87 +313,100 @@ Fair prices, honest advice, and work done properly, every time.
 
 <!-- ============================== END OF OUR SERVICES CODE ============================== -->
 
-<!-- ============================== START OF OUR WORK CODE (GALLERY) ============================== -->
 
-    <div id="gallery" style="display:flex;
-                      overflow-x:auto;
-                      scroll-snap-type:x mandatory;
-                      gap:60px;
-                      padding:10px;"></div>
+<!-- ============================== START OF OUR WORK CODE (GALLERY) ============================== -->
+<div id="gallerySection" style="scroll-margin-top: 20px; max-width:900px;margin:0 auto;">
+    <h2 style="text-align:center; color:white; margin-top:30px;">📸 Gallery</h2>
+    <p style="text-align:center; color:white;">Work Done By Stellies Auto Services & Repair</p>
+
+    <div id="gallery" style="display:flex; align-items: flex-start; overflow-x:auto; scroll-snap-type:x mandatory; gap:80px; padding:10px;"></div>
 
     <div style="text-align:center; margin-top:10px;">
-        <button onclick="prevPic()" style="padding:8px 15px;">⬅ Prev</button>
-        <span id="counter" style="margin:0 10px; font-weight:bold;">Loading...</span>
-        <button onclick="nextPic()" style="padding:8px 15px;">Next ➡</button>
+        <button onclick="prevPic()" style="padding:8px 15px;cursor:pointer;">&#10094; Prev</button>
+        <span id="counter" style="margin:0 10px; font-weight:bold; color:white; ">Loading...</span>
+        <button onclick="nextPic()" style="padding:8px 15px;cursor:pointer;">Next &#10095;</button>
     </div>
+</div>
+    <script>
+        var pics = [
+            "static/pic1.jpg",
+            "static/pic2.jpg",
+            "static/pic3.jpg",
+            "static/pic4.jpg",
+            "static/pic5.jpg",
+            "static/pic6.jpg",
+            "static/pic7.jpg",
+            "static/pic8.jpg"
+            ];
 
-<script>
-var pics = [
-    "pic1.jpg",
-    "pic2.jpg",
-    "pic3.jpg",
-    "pic4.jpg",
-    "pic5.jpg",
-    "pic6.jpg",
-    "pic7.jpg",
-    "pic8.jpg"
-];
+        var current = 0;
+        var gallery = document.getElementById("gallery");
+        var counter = document.getElementById("counter");
 
-var current = 0;
-var gallery = document.getElementById("gallery");
-var counter = document.getElementById("counter");
+        pics.forEach(function(src) {
+            var img = document.createElement("img");
+            img.src = src;
 
-pics.forEach(function(src) {
-    var img = document.createElement("img");
-    img.src = src;
+            img.style.cssText = "flex:0 0 28%; " +
+                                "min-width:0; " +
+                                "width:28%; " +
+                                "height:auto; " +
+                                "object-fit:contain; " +
+                                "border-radius:18px; " +
+                                "scroll-snap-align:start;" +
+                                "display:block;";
 
-    img.style.cssText = "flex:0 0 30%; " +
-                        "min-width:0; " +
-                        "width:30%; " +
-                        "height:auto; " +
-                        "object-fit:contain; " +
-                        "border-radius:18px; " +
-                        "scroll-snap-align:start;" +
-                        "display:block;";
+            gallery.appendChild(img);
+            });
 
-    gallery.appendChild(img);
-});
+        function picsPerPage() {
+            return window.innerWidth <= 700 ? 1 : 3;
+            }
 
-function showPic(index) {
-    current = index;
-    gallery.children[current].scrollIntoView({behavior: "smooth", inline: "start"});
+        function showPic(index) {
+            current = index;
+            gallery.scrollTo({
+                left: gallery.children[current].offsetLeft - gallery.offsetLeft - 10,behavior: "smooth"});
 
-    var perPage = picsPerPage();
-    var page = Math.floor(current / page) + 1;
-    var totalPages = Math.ceil(pics.length / perPage);
-    var start = Math.floor(current / perPage) * perPage + 1;
-    var end = Math.min(start + perPage-1, pics.length);
+            var perPage = picsPerPage();
+            var page = Math.floor(current / perPage) + 1;
+            var totalPages = Math.ceil(pics.length / perPage);
+            var start = Math.floor(current / perPage) * perPage + 1;
+            var end = Math.min(start + perPage-1, pics.length);
 
-    counter.textContent = "Showing " + start + "-" + end + " of "  + pics.length + " • Page " + page + " of " + totalPages;
-}
+            if (perPage === 1) {
+                counter.textContent = "Showing " + start + " of "  + pics.length;
+                }
+            else {
+                counter.textContent = "Showing " + start + "-" + end + " of "  + pics.length + " • Page " + page + " of " + totalPages;
+                }
+        }
 
-function nextPic() {
-    if (current < pics.length - 1) {
-        showPic(current + 3);
-    }
-}
+        function nextPic() {
+            if (current < pics.length - 1) {
+                showPic(current + 3);
+                }
+            }
 
-function prevPic() {
-    if (current > 0) {
-        showPic(current - 3);
-    }
-}
+        function prevPic() {
+            if (current > 0) {
+                showPic(current - 3);
+                }
+            }
 
-showPic(0);
-</script>
+        showPic(0);
+
+    </script>
+
 
 <!-- ============================== END OF OUR WORK CODE (GALLERY) ============================== -->
 
 
 <!-- ============================== START OF WHY CHOOSE US CODE ============================== -->
-
+<br>
     <h2 id="why us" style="text-align:center; color:white; margin-top:40px;">Why Choose Us</h2>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px 30px; max-width:600px; margin:0 auto; color:#ccc; padding:0 20px 30px; line-height:1.8; text-align:left;">
+    <div id="whyGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:15px 30px; max-width:600px;
+         margin:0 auto; color:#ccc; padding:0 20px 30px; line-height:1.8; text-align:left;">
       <div>✅ Trusted local mechanic</div>
       <div>✅ Fair prices — no hidden costs</div>
       <div>✅ Fast turnaround</div>
@@ -391,50 +415,51 @@ showPic(0);
 
 <!-- ============================== END OF WHY CHOOSE US CODE ============================== -->
 
+
 <!-- ============================== START OF REVIEW CODE ============================== -->
 
     <h2 id="reviews" style="text-align:center; color:white; margin:30px 0 0 0;">What Our Customers Say</h2>
 
-<div style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center; padding:20px;">
+    <div style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center; padding:20px;">
 
     <!-- ===== START OF REVIEW - COPY ONE REVIEW FROM HERE TO ADD A NEW ONE ===== -->
 
-    <div style="background:#222; color:white; padding:20px; border-radius:10px; width:280px; text-align:center;">
-      <p>⭐⭐⭐⭐⭐</p>
-      <p>"Fast, honest and affordable. Came to my house and fixed my car same day."</p>
-      <p><b>- Thabo M.</b></p>
-    </div>
+        <div style="background:#222; color:white; padding:20px; border-radius:10px; width:280px; text-align:center;">
+            <p>⭐⭐⭐⭐⭐</p>
+            <p>"Fast, honest and affordable. Came to my house and fixed my car same day."</p>
+            <p><b>- Thabo M.</b></p>
+        </div>
 
     <!-- ===== END OF REVIEW - COPY ONE REVIEW TILL HERE TO ADD A NEW ONE ===== -->
 
     <!-- ===== START OF REVIEW - COPY ONE REVIEW FROM HERE TO ADD A NEW ONE ===== -->
 
-    <div style="background:#222; color:white; padding:20px; border-radius:10px; width:280px; text-align:center;">
-      <p>⭐⭐⭐⭐⭐</p>
-      <p>"No dealership prices. Explained everything clearly before doing the work."</p>
-      <p><b>- Naledi K.</b></p>
-    </div>
+        <div style="background:#222; color:white; padding:20px; border-radius:10px; width:280px; text-align:center;">
+            <p>⭐⭐⭐⭐⭐</p>
+            <p>"No dealership prices. Explained everything clearly before doing the work."</p>
+            <p><b>- Naledi K.</b></p>
+        </div>
 
     <!-- ===== END OF REVIEW - COPY ONE REVIEW TILL HERE TO ADD A NEW ONE ===== -->
 
     <!-- ===== START OF REVIEW - COPY ONE REVIEW FROM HERE TO ADD A NEW ONE ===== -->
 
-    <div style="background:#222; color:white; padding:20px; border-radius:10px; width:280px; text-align:center;">
-      <p>⭐⭐⭐⭐⭐</p>
-      <p>"My car broke down and he helped me quickly. Highly recommend."</p>
-      <p><b>- Sipho D.</b></p>
-    </div>
+        <div style="background:#222; color:white; padding:20px; border-radius:10px; width:280px; text-align:center;">
+            <p>⭐⭐⭐⭐⭐</p>
+            <p>"My car broke down and he helped me quickly. Highly recommend."</p>
+            <p><b>- Sipho D.</b></p>
+        </div>
 
     <!-- ===== END OF REVIEW - COPY ONE REVIEW TILL HERE TO ADD A NEW ONE ===== -->
 
-</div>
+    </div>
 
-<div style="text-align:center; padding-bottom:30px;">
-  <button onclick="document.getElementById('reviewModal').style.display='block'" style="background:#25D366;
+    <div style="text-align:center; padding-bottom:30px;">
+        <button onclick="document.getElementById('reviewModal').style.display='block'" style="background:#25D366;
    color:white; padding:12px 25px; border-radius:25px; border:none; font-weight:bold; cursor:pointer;">
-   Leave a Review
-  </button>
-</div>
+        Leave a Review
+        </button>
+    </div>
 
 <!-- ===== Review Pop-up CODE START ===== -->
 
